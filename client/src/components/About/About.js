@@ -411,25 +411,6 @@ function About() {
 
                     <motion.div className="info-item" variants={fadeInUp}>
                         <h4>Supportive &amp; Safe Chair Yoga</h4>
-                        <p className="class-schedule">
-                            Wednesdays 9:00 AM - 10:00 AM · $25 per session ·{' '}
-                            <a
-                                href="https://heartspringhealth.com/event/chair-and-wheelchair-yoga/2026-04-01/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Heart Spring Health
-                            </a>
-                            , 7886 SE 13th Ave, Portland, OR 97202 (
-                            <a
-                                href="https://www.google.com/maps/search/?api=1&query=7886+SE+13th+Ave+Portland+OR+97202"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                map
-                            </a>
-                            )
-                        </p>
                         <div className="wheelchair-yoga-content">
                             <div className="wheelchair-yoga-text">
                                 <p>
@@ -454,28 +435,7 @@ function About() {
                     <motion.div className="info-item" variants={fadeInUp} id="hypermobility-eds">
                         <h4>Yoga for Hypermobility &amp; EDS</h4>
                         <p><strong>Building Stability and Body Awareness</strong></p>
-                        <p className="class-schedule">
-                            Saturdays 6:30-7:45 PM · $30 per session ·{' '}
-                            <a
-                                href="https://heartspringhealth.com/event/yoga-for-hypermobility-eds/2026-04-11/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Heart Spring Health
-                            </a>
-                            , 7886 SE 13th Ave, Portland, OR 97202 (
-                            <a
-                                href="https://www.google.com/maps/search/?api=1&query=7886+SE+13th+Ave+Portland+OR+97202"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                map
-                            </a>
-                            )
-                        </p>
-                        <p className="class-schedule">
-                            Saturdays: April 11, April 25, May 9, May 23, June 6, June 20
-                        </p>
+                        <p className="class-schedule">Not offered currently.</p>
                         <p>
                             This class is designed for people with hypermobile bodies, including those living with Ehlers-Danlos Syndrome (EDS) or hypermobility spectrum disorders.
                         </p>
@@ -491,12 +451,12 @@ function About() {
                         <p>No prior yoga experience is required.</p>
                         <p><strong>Series focus</strong></p>
                         <ul>
-                            <li><strong>April 11: Understanding Hypermobility in Movement</strong> - Learning how to work within supportive ranges of motion. We explore neutral joint alignment, micro-bends, and the difference between mobility and stability through slow, simple yoga poses.</li>
-                            <li><strong>April 25: Proprioception &amp; Body Awareness</strong> - Practices that improve awareness of joint position and movement. We use slow transitions, small-range movements, and props such as blocks or the wall to support body awareness.</li>
-                            <li><strong>May 9: Joint Stability &amp; Co-Contraction</strong> - Developing muscular support around joints through gentle strengthening and co-contraction. The practice includes low-load strength work and isometric holds that stabilize shoulders and hips.</li>
-                            <li><strong>May 23: Moving with Control</strong> - Learning to move with precision rather than momentum. We explore slow transitions, coordination patterns, and controlled flowing movements.</li>
-                            <li><strong>June 6: Nervous System Regulation</strong> - Practices that support recovery and reduce tension in the body. This class includes breathwork, restorative postures, and pacing strategies to support nervous system balance.</li>
-                            <li><strong>June 20: Integration &amp; Personal Practice</strong> - Bringing the elements together into a sustainable yoga practice. Students learn how to modify yoga safely and apply the tools from the series in everyday movement.</li>
+                            <li><strong>Understanding Hypermobility in Movement</strong> - Learning how to work within supportive ranges of motion. We explore neutral joint alignment, micro-bends, and the difference between mobility and stability through slow, simple yoga poses.</li>
+                            <li><strong>Proprioception &amp; Body Awareness</strong> - Practices that improve awareness of joint position and movement. We use slow transitions, small-range movements, and props such as blocks or the wall to support body awareness.</li>
+                            <li><strong>Joint Stability &amp; Co-Contraction</strong> - Developing muscular support around joints through gentle strengthening and co-contraction. The practice includes low-load strength work and isometric holds that stabilize shoulders and hips.</li>
+                            <li><strong>Moving with Control</strong> - Learning to move with precision rather than momentum. We explore slow transitions, coordination patterns, and controlled flowing movements.</li>
+                            <li><strong>Nervous System Regulation</strong> - Practices that support recovery and reduce tension in the body. This class includes breathwork, restorative postures, and pacing strategies to support nervous system balance.</li>
+                            <li><strong>Integration &amp; Personal Practice</strong> - Bringing the elements together into a sustainable yoga practice. Students learn how to modify yoga safely and apply the tools from the series in everyday movement.</li>
                         </ul>
                     </motion.div>
 
