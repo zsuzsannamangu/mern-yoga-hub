@@ -372,18 +372,13 @@ function About() {
                     <motion.div className="info-item" variants={fadeInUp}>
                         <h4>Align and Flow</h4>
                         <p className="class-schedule">Fridays 12:00-1:00pm at <a href="https://www.thebymc.com/classes" target="_blank" rel="noopener noreferrer">The Bhakti Yoga Movement Center</a></p>
-                        <p>Align + Flow is a yoga class designed to help all bodies move mindfully and confidently. You'll explore alignment that supports your unique body in asana (yoga postures) allowing you to seamlessly coordinate breath with movement, 
-                            yoking the two together for a balanced and empowering practice. Leave feeling grounded, energized, and ready to move through any yoga class with ease.
-                        </p>
+                        <p>These classes are great for continuing practitioners or for folks who are okay jumping in without a lot of details on the basics. Find grounded and fluid expression as you move with breath, explore alignment, and practice more challenging asanas (yoga postures) and movements. Each instructor brings their unique perspective and approach - check out their bios and take their classes to learn more. Other studios might call this Hatha Flow, Slow Vinyasa, or Yoga 2.</p>
                     </motion.div>
 
                     <motion.div className="info-item" variants={fadeInUp}>
                         <h4>Hatha Flow</h4>
                         <p className="class-schedule">Mondays 12:00-1:00pm at <a href="https://www.yogarefugepdx.com/class-schedule" target="_blank" rel="noopener noreferrer">Yoga Refuge SE</a></p>
-                        <p>A grounding practice that blends breath awareness with intentional movement. Hatha Yoga emphasizes steady postures and transitions, creating space for balance,
-                            strength, and inner stillness. This class is slower-paced than vinyasa, offering time to explore alignment and deepen into each pose. Ideal for those seeking a
-                            more meditative, breath-centered experience. Modifications and props are welcome.
-                        </p>
+                        <p>Hatha Flow cultivates ease of movement by strengthening your awareness of your breath. These classes can include anything from gentle, dynamic movement to stronger standing work and sun salutations. This class builds a great foundation for those working toward a more fast-paced Vinyasa practice, and is also a well-rounded and full practice for students who prefer a slower-paced flow with attention to detail.</p>
                     </motion.div>
 
                     <motion.div className="info-item" variants={fadeInUp}>
@@ -391,6 +386,18 @@ function About() {
                         <p className="class-schedule">Thursdays 10:30am-11:30am at <a href="https://www.thebymc.com/classes" target="_blank" rel="noopener noreferrer">The Bhakti Yoga Movement Center</a></p>
                         <p>This postpartum yoga class aims to help you regain core strength, relieve pelvic floor imbalances, ease neck and back tension and be in community. Pre-crawling babies welcome to attend!  This class is designed for new parents 4 weeks - 6 months postpartum, but may be helpful for anyone with diastasis recti (abdominal muscle separation) or pelvic floor issues
                             regardless of childbirth. This is a wonderful place to tend to your body and spirit, and be in community with others on the postpartum journey. No prior yoga experience necessary.</p>
+                    </motion.div>
+
+                    <motion.div className="info-item" variants={fadeInUp}>
+                        <h4>Prenatal Yoga</h4>
+                        <p className="class-schedule">Tuesdays 9:45-10:45am at <a href="https://www.thebymc.com/classes" target="_blank" rel="noopener noreferrer">The Bhakti Yoga Movement Center</a> (also available online)</p>
+                        <p>When it comes to labor and delivery, the mind-body connection is key, and prenatal yoga is one way to access your deep stores of emotional strength and confidence. Prenatal yoga will help you prepare physically and emotionally for labor. Yoga has been shown in clinical studies to shorten the length of labor and also decrease your chances of perinatal depression. Yoga also boosts birthing folks' sense of self-efficacy, leading to less birth trauma. However, prenatal yoga is very different from doing a regular yoga practice with "modifications" for pregnancy. It focuses specifically on:</p>
+                        <ul>
+                            <li>breathing techniques</li>
+                            <li>pelvic floor relaxation</li>
+                            <li>optimal labor positions</li>
+                        </ul>
+                        <p>These classes are for pregnant people only. We support all transgender/non-binary/baby-birthing folks; you are most fully welcomed and encouraged to attend.</p>
                     </motion.div>
 
                     <motion.div className="info-item" variants={fadeInUp}>
@@ -428,9 +435,7 @@ function About() {
                         <p className="class-schedule">Wednesdays 9:30-10:30am at <a href="https://www.yogarefugepdx.com/class-schedule" target="_blank" rel="noopener noreferrer">Yoga Refuge NW</a></p>
                         <p className="class-schedule">Thursdays 5:45pm-6:45pm at <a href="https://www.dearyogastudio.com/schedule" target="_blank" rel="noopener noreferrer">Dear Yoga</a></p>
                         <p className="class-schedule">Fridays 4pm-5pm at <a href="https://www.yogarefugepdx.com/class-schedule" target="_blank" rel="noopener noreferrer">Yoga Refuge NW</a> (also available livestream)</p>
-                        <p>Vinyasa Flow builds strength, flexibility, and focus through creative sequences and mindful transitions. Expect to move, breathe,
-                            and sweat while cultivating presence and resilience. Options will be offered to support a variety of experience levels.
-                        </p>
+                        <p>Vinyasa Flow is an invigorating, uplifting and energetic practice where movements are deeply integrated with the support and rhythm of the breath. A relatively fast pace, strong poses and more challenges make this practice a good fit for students who have some experience with yoga. This class integrates movement, breath and strength building to help you build heat and stamina, and relieve stress and tension. A wonderful way to energize your day.</p>
                     </motion.div>
 
                     <motion.div className="info-item" variants={fadeInUp} id="hypermobility-eds">

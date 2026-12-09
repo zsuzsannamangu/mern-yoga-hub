@@ -496,6 +496,10 @@
       .info-item {
         margin-bottom: 35px;
 
+        &:has(.wheelchair-yoga-content) {
+          margin-bottom: 18px;
+        }
+
         h4 {
           font-size: 1.1rem; // Adjust for small screens
           font-weight: bold;
@@ -846,8 +850,9 @@
     flex-shrink: 0;
     
     img {
-      width: 90px;
+      width: 80px;
       height: auto;
+      display: block;
       border-radius: 8px;
 
       &:hover {
