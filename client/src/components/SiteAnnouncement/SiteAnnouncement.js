@@ -22,7 +22,7 @@ function SiteAnnouncement() {
         <div className="announcement-content">
           <span className="announcement-text">
             ✨ <strong>Reflect &amp; Release: New Year&apos;s Day Yoga &amp; Intention-Setting Workshop</strong>{' '}
-            — Fri, Jan 1, 2027, 11:00 AM–1:00 PM at Yoga Refuge NW ($25–50 sliding scale).
+            - Fri, Jan 1, 2027, 11:00 AM-1:00 PM at Yoga Refuge NW ($25-50 sliding scale).
           </span>
           <div className="announcement-actions">
             <button
@@ -73,9 +73,9 @@ function SiteAnnouncement() {
 
             <div className="announcement-modal-meta">
               <p><strong>Date:</strong> Friday, Jan 1, 2027</p>
-              <p><strong>Time:</strong> 11:00 AM – 1:00 PM</p>
+              <p><strong>Time:</strong> 11:00 AM - 1:00 PM</p>
               <p><strong>Location:</strong> Yoga Refuge Northwest</p>
-              <p><strong>Cost:</strong> Offered on a sliding scale: $25–50</p>
+              <p><strong>Cost:</strong> Offered on a sliding scale: $25-50</p>
             </div>
 
             <div className="announcement-modal-body">
