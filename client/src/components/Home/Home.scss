@@ -199,7 +199,7 @@
 
 .main-row {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 220px 1fr;
     gap: 100px;
     align-items: start;
     width: 100%;
@@ -212,6 +212,10 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+
+    .section-title {
+        text-align: left;
+    }
 }
 
 .right-section {
