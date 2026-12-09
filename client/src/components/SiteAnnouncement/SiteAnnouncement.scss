@@ -248,10 +248,16 @@
   font-weight: 600;
   font-size: 0.95rem;
 
-  &:hover {
-    opacity: 0.92;
+  &:visited,
+  &:hover,
+  &:focus,
+  &:active {
     color: #fff;
     text-decoration: none;
+  }
+
+  &:hover {
+    opacity: 0.92;
   }
 }
 

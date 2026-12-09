@@ -836,13 +836,17 @@
 
   .wheelchair-yoga-text {
     flex: 1;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .wheelchair-yoga-image {
     flex-shrink: 0;
     
     img {
-      width: 120px;
+      width: 90px;
       height: auto;
       border-radius: 8px;
 

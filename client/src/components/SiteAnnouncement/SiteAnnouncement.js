@@ -82,19 +82,17 @@ function SiteAnnouncement() {
               <p>
                 This workshop will focus on three principles of yoga: self-study (<em>Svadhyaya</em>),
                 dedicated effort (<em>Tapas</em>), and surrender (<em>Ishvara Pranidhana</em>).
-                Through guided journaling, participants will reflect on the past year, recognize
-                habits and patterns, and identify what they want to cultivate in the future/in the
-                new year.
+                Through guided journaling, we will reflect on the past year, recognize habits and
+                patterns, and identify what we want to cultivate in the new year.
               </p>
               <p>
-                A Hatha yoga practice will help participants explore self-awareness, commitment,
-                and the balance between effort and letting go. We&apos;ll use breathwork and
-                meditation to support reflection and intention setting.
+                A Hatha yoga practice will help us explore self-awareness, commitment, and the
+                balance between effort and letting go. We&apos;ll use breathwork and meditation to
+                support reflection and intention setting.
               </p>
               <p>
-                Participants will create a personal intention for the new year, identify steps to
-                support it, and explore how to stay committed without becoming attached to specific
-                outcomes.
+                We will create a personal intention for the new year, identify steps to support it,
+                and explore how to stay committed without becoming attached to specific outcomes.
               </p>
               <p>
                 The workshop will include breathwork, meditation, Hatha yoga, and journaling.
@@ -111,6 +109,7 @@ function SiteAnnouncement() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="announcement-modal-cta"
+                onClick={() => setShowDetails(false)}
               >
                 Sign up at Yoga Refuge
               </a>
