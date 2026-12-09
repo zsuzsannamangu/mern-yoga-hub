@@ -533,7 +533,6 @@ function About() {
                     </div>
                     <div className="info-item">
                         <h4>300hr Advanced Yoga Teacher Training</h4>
-                        <h4>(RYT-500)</h4>
                         <p><em>Sarahjoy Yoga, Portland OR</em><br />
                             May 2024 - February 2025</p>
                         <p>Trauma-informed, neurobiologically grounded teacher training with <strong><a href="https://www.sarahjoyyoga.com/300-hour-advanced-yoga-teacher-training.html" target='_blank' rel="noopener noreferrer">Sarahjoy Marsh</a></strong><br />
