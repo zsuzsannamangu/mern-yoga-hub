@@ -1217,13 +1217,22 @@ const AdminFinances = () => {
         return year === 2026 ? sum + (entry.receivedRate || entry.rate || 0) : sum;
     }, 0);
 
-    // Average monthly = 2026 YTD revenue ÷ months elapsed in 2026 through today
+    // Avg monthly: revenue from Jan 2026 through today (includes 2027+; excludes 2025) ÷ months since Jan 2026
+    const AVG_MONTHLY_START_YEAR = 2026;
     const asOfForAvg = financeTodayKeyLocal();
     const [asOfYear, asOfMonth] = asOfForAvg.split('-').map(Number);
-    const monthsFor2026Avg =
-        asOfYear < 2026 ? 0 : asOfYear > 2026 ? 12 : Math.max(1, asOfMonth || 1);
-    const avgMonthlyIncome2026 =
-        monthsFor2026Avg > 0 ? totalRevenue2026 / monthsFor2026Avg : 0;
+    const revenueSince2026 = classData.reduce((sum, entry) => {
+        if (!isFinanceEntryOnOrBeforeToday(entry)) return sum;
+        const year = Number((entry.date || '').split('-')[0]);
+        if (Number.isNaN(year) || year < AVG_MONTHLY_START_YEAR) return sum;
+        return sum + (entry.receivedRate || entry.rate || 0);
+    }, 0);
+    const monthsSince2026 =
+        asOfYear < AVG_MONTHLY_START_YEAR
+            ? 0
+            : (asOfYear - AVG_MONTHLY_START_YEAR) * 12 + Math.max(1, asOfMonth || 1);
+    const avgMonthlyIncomeSince2026 =
+        monthsSince2026 > 0 ? revenueSince2026 / monthsSince2026 : 0;
 
     const monthlyTotals = calculateMonthlyTotals(groupedData, expandedMonths);
 
@@ -1275,10 +1284,10 @@ const AdminFinances = () => {
                     </div>
                     <div
                         className="summary-card yearly"
-                        title={`2026 total revenue ÷ ${monthsFor2026Avg} month${monthsFor2026Avg === 1 ? '' : 's'} (Jan through current month, or full year if past 2026). Same YTD basis as Total Revenue (2026).`}
+                        title={`Revenue from Jan 2026 through today (includes later years; excludes 2025) ÷ ${monthsSince2026} month${monthsSince2026 === 1 ? '' : 's'} elapsed. Recalculates as months pass.`}
                     >
-                        <h3>Avg Monthly (2026)</h3>
-                        <p className="revenue-amount">{formatCurrency(avgMonthlyIncome2026)}</p>
+                        <h3>Avg Monthly (since 2026)</h3>
+                        <p className="revenue-amount">{formatCurrency(avgMonthlyIncomeSince2026)}</p>
                     </div>
                     <div className="summary-card monthly">
                         <h3>
