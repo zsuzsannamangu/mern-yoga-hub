@@ -1286,7 +1286,7 @@ const AdminFinances = () => {
                         className="summary-card yearly"
                         title={`Revenue from Jan 2026 through today (includes later years; excludes 2025) ÷ ${monthsSince2026} month${monthsSince2026 === 1 ? '' : 's'} elapsed. Recalculates as months pass.`}
                     >
-                        <h3>Avg Monthly (since 2026)</h3>
+                        <h3>Avg Monthly</h3>
                         <p className="revenue-amount">{formatCurrency(avgMonthlyIncomeSince2026)}</p>
                     </div>
                     <div className="summary-card monthly">
