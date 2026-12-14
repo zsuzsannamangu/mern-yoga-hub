@@ -19,8 +19,13 @@ import { buildLocationFinanceReport } from '../../utils/locationFinanceReport';
 import {
     LOCATION_FINANCE_DEFAULTS_BY_PRESET,
     ADD_ENTRY_FINANCE_FIELD_DEFAULTS,
+    CUSTOM_LOCATION_FINANCE_DEFAULTS,
 } from '../../utils/locationFinanceDefaults';
 import { inferLearnedFinanceDefaultsByPresetId } from '../../utils/inferFinanceDefaultsFromHistory';
+import {
+    buildFinanceLocationPresets,
+    isCustomLocationPresetId,
+} from '../../utils/buildFinanceLocationPresets';
 import {
     getOneWayMilesForLocation,
     DEFAULT_TUCSON_HYBRID_MPG,
@@ -166,6 +171,7 @@ const AdminFinances = () => {
         class: '',
         location: '',
         locationPreset: '',
+        oneWayMiles: '',
         category: 'other',
         grossRate: '',
         receivedRate: '',
@@ -180,25 +186,39 @@ const AdminFinances = () => {
         teachingRole: 'regular',
     });
 
-    const learnedFinanceDefaultsByPreset = useMemo(
-        () => inferLearnedFinanceDefaultsByPresetId(classData, LOCATION_PRESETS),
+    const locationPresets = useMemo(
+        () => buildFinanceLocationPresets(LOCATION_PRESETS, classData),
         [classData]
     );
 
+    const learnedFinanceDefaultsByPreset = useMemo(
+        () => inferLearnedFinanceDefaultsByPresetId(classData, locationPresets),
+        [classData, locationPresets]
+    );
+
     const handleLocationPresetChange = (presetId) => {
-        const preset = LOCATION_PRESETS.find((p) => p.id === presetId);
+        const preset = locationPresets.find((p) => p.id === presetId);
         if (!preset) return;
 
         const staticDefaults =
-            LOCATION_FINANCE_DEFAULTS_BY_PRESET[presetId] || ADD_ENTRY_FINANCE_FIELD_DEFAULTS;
+            LOCATION_FINANCE_DEFAULTS_BY_PRESET[presetId] ||
+            (isCustomLocationPresetId(presetId)
+                ? CUSTOM_LOCATION_FINANCE_DEFAULTS
+                : ADD_ENTRY_FINANCE_FIELD_DEFAULTS);
         const learned = learnedFinanceDefaultsByPreset[presetId];
         const financeDefaults = learned ? { ...staticDefaults, ...learned } : staticDefaults;
+        const nextLocation = presetId === 'other' ? '' : preset.location;
+        const knownMiles =
+            nextLocation && !isOnlineCanonicalLocation(nextLocation)
+                ? getOneWayMilesForLocation(nextLocation, milesOverrides)
+                : null;
 
         setNewEntry((prev) => {
             const next = {
                 ...prev,
                 locationPreset: presetId,
-                location: presetId === 'other' ? '' : preset.location,
+                location: nextLocation,
+                oneWayMiles: knownMiles == null ? '' : String(knownMiles),
                 ...financeDefaults,
             };
             // Taxed rows: net follows studio average deduction from gross (editable after)
@@ -465,6 +485,14 @@ const AdminFinances = () => {
             if (name === 'category' && !isYogaTeachingCategory(value)) {
                 next.teachingRole = 'regular';
             }
+            // Typing a known custom location: pull saved one-way miles if available
+            if (name === 'location' && prev.locationPreset === 'other') {
+                const typedLoc = normalizeFinanceLocation(value);
+                if (typedLoc && !isOnlineCanonicalLocation(typedLoc)) {
+                    const knownMiles = getOneWayMilesForLocation(typedLoc, milesOverrides);
+                    if (knownMiles != null) next.oneWayMiles = String(knownMiles);
+                }
+            }
             // When taxed: auto-fill net from gross; user can still edit Received afterward
             const shouldAutoNet =
                 name !== 'receivedRate' &&
@@ -532,6 +560,7 @@ const AdminFinances = () => {
             class: '',
             location: '',
             locationPreset: '',
+            oneWayMiles: '',
             category: 'other',
             grossRate: '',
             receivedRate: '',
@@ -600,7 +629,25 @@ const AdminFinances = () => {
                 );
             }
 
-            const trip = computeTripMilesAndGasForRow(loc, milesOverrides, travelSettings);
+            // Persist one-way miles for this location (new "Other" or updated value)
+            let milesForTrip = milesOverrides;
+            const milesDraft = String(newEntry.oneWayMiles ?? '').trim();
+            if (loc && !isOnlineCanonicalLocation(loc) && milesDraft !== '') {
+                const oneWay = parseFloat(milesDraft);
+                if (!Number.isNaN(oneWay) && oneWay >= 0) {
+                    const nextMiles = { ...milesOverrides, [loc]: oneWay };
+                    try {
+                        await persistFinanceTravelSettings(nextMiles, travelSettings);
+                        milesForTrip = nextMiles;
+                    } catch (milesErr) {
+                        console.error('Error saving location miles:', milesErr);
+                        milesForTrip = nextMiles;
+                        setMilesOverrides(nextMiles);
+                    }
+                }
+            }
+
+            const trip = computeTripMilesAndGasForRow(loc, milesForTrip, travelSettings);
             const entriesToCreate = [];
             let skippedDuplicates = 0;
             for (const date of datesToAdd) {
@@ -1437,7 +1484,7 @@ const AdminFinances = () => {
                                     required
                                 >
                                     <option value="">Select a location</option>
-                                    {LOCATION_PRESETS.map((p) => (
+                                    {locationPresets.map((p) => (
                                         <option key={p.id} value={p.id}>
                                             {p.label}
                                         </option>
@@ -1454,6 +1501,28 @@ const AdminFinances = () => {
                                         className="location-other-input"
                                     />
                                 )}
+                                {newEntry.location &&
+                                    !isOnlineCanonicalLocation(
+                                        normalizeFinanceLocation(newEntry.location)
+                                    ) && (
+                                        <>
+                                            <input
+                                                type="number"
+                                                name="oneWayMiles"
+                                                value={newEntry.oneWayMiles}
+                                                onChange={handleInputChange}
+                                                placeholder="One-way miles from home"
+                                                min="0"
+                                                step="0.1"
+                                                className="location-other-input"
+                                                title="One-way drive miles; saved for this location and used for round-trip + gas"
+                                            />
+                                            <p className="location-trip-hint">
+                                                One-way miles are saved with this location for future entries
+                                                and drive/gas totals.
+                                            </p>
+                                        </>
+                                    )}
                             </div>
                             <div className="form-group">
                                 <label>Category</label>

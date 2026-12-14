@@ -18,6 +18,9 @@ const YOGA_VENUE_AUTOFILL = {
     teachingRole: 'regular',
 };
 
+/** Defaults for custom locations saved via "Other (new location)". */
+export const CUSTOM_LOCATION_FINANCE_DEFAULTS = { ...YOGA_VENUE_AUTOFILL };
+
 /**
  * Per-preset rate overrides only — all other fields come from {@link YOGA_VENUE_AUTOFILL}.
  * Add rows here when a studio has a standard class rate.
